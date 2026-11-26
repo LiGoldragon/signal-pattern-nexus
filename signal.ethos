@@ -1,7 +1,7 @@
 Signal
 [ :translator:[ Caller PeerBinding UserId PeerId ] ]  ; imports: shared authenticated identity
 [ Register.Repository                                ; inputs: repository and workspace effects
-  Resolve.Vector<ModuleName>
+  Resolve.⟦ ModuleName ⟧
   Furnish.FurnishRequest
   Subscribe ]
 [ Registered.RepositoryState                         ; outputs: every other input receives one answer
@@ -24,17 +24,17 @@ Signal
   Harness.[ Claude Codex ]
   Owner.[ Login.UserId Peer.PeerId ]                 ; durable authority, separate from Caller provenance
   RepositoryState.{ Repository SourceRevision }
-  Found.Vector<ModuleName>
-  Missing.Vector<ModuleName>
+  Found.⟦ ModuleName ⟧
+  Missing.⟦ ModuleName ⟧
   Resolution.{ Found Missing }
-  FurnishRequest.{ Workspace Harness Vector<ModuleName> }
+  FurnishRequest.{ Workspace Harness ⟦ ModuleName ⟧ }
   Placement.[ SystemPrompt Skills ]                  ; where one module is furnished
   SystemPromptPath.String
   SkillsPath.String
   FurnishedPaths.{ SystemPromptPath SkillsPath }
   FurnishedWorkspace.{ Workspace GenerationId PublicationRevision FurnishedPaths Found Missing }
   ExecutablePath.String
-  PeerList.Vector<PeerBinding>
+  PeerList.⟦ PeerBinding ⟧
   SourceOperation.[ Registering Snapshotting Resolving Watching ]
   FileOperation.[ Reading Staging Linking Replacing Inspecting Cleaning ]
   MemoryOperation.[ Loading Recording BeginningPublication CompletingPublication
@@ -45,7 +45,7 @@ Signal
   InvalidModule.{ ModuleName RelativePath InvalidPlacement }
   SourceEvidence.[ NotRepository MainUnavailable RevisionUnavailable
                    InvalidModule
-                   Ambiguous.{ ModuleName Vector<Repository> }
+                   Ambiguous.{ ModuleName ⟦ Repository ⟧ }
                    Translator.Diagnostic ]
   SourceFailure.{ Repository SourceOperation SourceEvidence }
   FileEvidence.[ OutsideBoundary.{ RelativePath RelativePath }
@@ -60,7 +60,7 @@ Signal
   RefurnishFailure.{ Workspace RefusalKind }
   CleanupFailure.{ Workspace GenerationId PublicationRevision FileFailure } ; successful publication after which target cleanup failed
   MemoryAfterPublication.{ Workspace GenerationId PublicationRevision MemoryFailure }
-  Workspaces.Vector<FurnishedWorkspace>              ; a subscription's state: the owner's furnished workspaces
+  Workspaces.⟦ FurnishedWorkspace ⟧              ; a subscription's state: the owner's furnished workspaces
   Furnishing.[ Furnished.FurnishedWorkspace          ; a subscription's change: one workspace furnished anew
                RefurnishFailed.RefurnishFailure
                CleanupFailed.CleanupFailure
