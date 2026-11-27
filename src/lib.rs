@@ -2,8 +2,11 @@
     dead_code,
     non_camel_case_types,
     non_snake_case,
+    unused_extern_crates,
     clippy::type_complexity
 )]
+#[rustfmt::skip]
+extern crate alloc;
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -17,7 +20,7 @@ pub enum Kind {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Subject(pub String);
+pub struct Subject(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -28,7 +31,7 @@ pub struct ModuleName {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct RepositoryPath(pub String);
+pub struct RepositoryPath(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -36,7 +39,7 @@ pub struct Repository(pub RepositoryPath);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct WorkspacePath(pub String);
+pub struct WorkspacePath(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -44,11 +47,11 @@ pub struct Workspace(pub WorkspacePath);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct RelativePath(pub String);
+pub struct RelativePath(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct SourceRevision(pub String);
+pub struct SourceRevision(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -56,7 +59,7 @@ pub struct PublicationRevision(pub i64);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct GenerationId(pub String);
+pub struct GenerationId(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -81,11 +84,11 @@ pub struct RepositoryState {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Found(pub std::vec::Vec<ModuleName>);
+pub struct Found(pub alloc::vec::Vec<ModuleName>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Missing(pub std::vec::Vec<ModuleName>);
+pub struct Missing(pub alloc::vec::Vec<ModuleName>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -99,7 +102,7 @@ pub struct Resolution {
 pub struct FurnishRequest {
     pub workspace: Workspace,
     pub harness: Harness,
-    pub module_name_vector: std::vec::Vec<ModuleName>,
+    pub module_name_vector: alloc::vec::Vec<ModuleName>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -111,11 +114,11 @@ pub enum Placement {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct SystemPromptPath(pub String);
+pub struct SystemPromptPath(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct SkillsPath(pub String);
+pub struct SkillsPath(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -137,11 +140,11 @@ pub struct FurnishedWorkspace {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct ExecutablePath(pub String);
+pub struct ExecutablePath(pub alloc::string::String);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct PeerList(pub std::vec::Vec<translator::PeerBinding>);
+pub struct PeerList(pub alloc::vec::Vec<translator::PeerBinding>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -182,14 +185,14 @@ pub struct ExitStatus(pub i64);
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct Diagnostic {
     pub executable_path: ExecutablePath,
-    pub exit_status_option: std::option::Option<ExitStatus>,
-    pub string: String,
+    pub exit_status_option: core::option::Option<ExitStatus>,
+    pub string: alloc::string::String,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum InvalidPlacement {
-    Unknown(String),
+    Unknown(alloc::string::String),
     NonScalar,
     Duplicate,
 }
@@ -206,7 +209,7 @@ pub struct InvalidModule {
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct Ambiguous_Data {
     pub module_name: ModuleName,
-    pub repository_vector: std::vec::Vec<Repository>,
+    pub repository_vector: alloc::vec::Vec<Repository>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -238,8 +241,8 @@ pub struct OutsideBoundary_Data {
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct Conflict_Data {
-    pub first_publication_revision_option: std::option::Option<PublicationRevision>,
-    pub second_publication_revision_option: std::option::Option<PublicationRevision>,
+    pub first_publication_revision_option: core::option::Option<PublicationRevision>,
+    pub second_publication_revision_option: core::option::Option<PublicationRevision>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -313,7 +316,7 @@ pub struct MemoryAfterPublication {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct Workspaces(pub std::vec::Vec<FurnishedWorkspace>);
+pub struct Workspaces(pub alloc::vec::Vec<FurnishedWorkspace>);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
@@ -339,7 +342,7 @@ pub enum Refusal {
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub enum Input {
     Register(Repository),
-    Resolve(std::vec::Vec<ModuleName>),
+    Resolve(alloc::vec::Vec<ModuleName>),
     Furnish(FurnishRequest),
     Subscribe,
 }
@@ -366,18 +369,18 @@ pub trait Answering {
     fn register(
         &self,
         repository: &Repository,
-    ) -> std::result::Result<RepositoryState, Output>;
+    ) -> core::result::Result<RepositoryState, Output>;
     fn resolve(
         &self,
-        module_name_vector: &std::vec::Vec<ModuleName>,
-    ) -> std::result::Result<Resolution, Output>;
+        module_name_vector: &alloc::vec::Vec<ModuleName>,
+    ) -> core::result::Result<Resolution, Output>;
     fn furnish(
         &self,
         furnish_request: &FurnishRequest,
-    ) -> std::result::Result<FurnishedWorkspace, Output>;
+    ) -> core::result::Result<FurnishedWorkspace, Output>;
     fn subscribe(
         &self,
-    ) -> std::result::Result<signal::Stream<Workspaces, Furnishing>, Output>;
+    ) -> core::result::Result<signal::Stream<Workspaces, Furnishing>, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
