@@ -39,7 +39,7 @@ rec {
   #
 
   rootCrate = rec {
-    packageId = "signal-belief-nexus";
+    packageId = "signal-pattern-nexus";
 
     # Use this attribute to refer to the derivation building your root crate package.
     # You can override the features with rootCrate.build.override { features = [ "default" "feature1" ... ]; }.
@@ -55,10 +55,10 @@ rec {
   # You can override the features with
   # workspaceMembers."${crateName}".build.override { features = [ "default" "feature1" ... ]; }.
   workspaceMembers = {
-    "signal-belief-nexus" = rec {
-      packageId = "signal-belief-nexus";
+    "signal-pattern-nexus" = rec {
+      packageId = "signal-pattern-nexus";
       build = internal.buildRustCrateWithFeatures {
-        packageId = "signal-belief-nexus";
+        packageId = "signal-pattern-nexus";
       };
 
       # Debug support which might change between releases.
@@ -1239,12 +1239,12 @@ rec {
         };
         resolvedDefaultFeatures = [ "datom" ];
       };
-      "signal-belief-nexus" = rec {
-        crateName = "signal-belief-nexus";
+      "signal-pattern-nexus" = rec {
+        crateName = "signal-pattern-nexus";
         version = "1.0.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
-        libName = "signal_belief_nexus";
+        libName = "signal_pattern_nexus";
         dependencies = [
           {
             name = "datom-codec";

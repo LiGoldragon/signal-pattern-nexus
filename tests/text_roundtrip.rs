@@ -3,7 +3,7 @@
 
 use datom_codec::{Actualizing, Budget, Composing, Datomizable, Potential};
 use protos::{Protosizable, ReaderBudget, Textualizable};
-use signal_belief_nexus::{
+use signal_pattern_nexus::{
     FurnishRequest, GenerationId, Harness, Input, Kind, ModuleName, Output, Owner,
     PublicationRevision, Refusal, Subject, Workspace, WorkspacePath, Workspaces,
 };

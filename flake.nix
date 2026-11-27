@@ -1,5 +1,5 @@
 {
-  description = "signal-belief-nexus — Belief Nexus ordinary signal contract";
+  description = "signal-pattern-nexus — Pattern Nexus ordinary signal contract";
 
   inputs = {
     base.url = "github:LiGoldragon/build-base";
@@ -18,7 +18,7 @@
       cargoNix = ./Cargo.nix;
 
       # Every test runs with every feature on.
-      memberChecks = { check, ... }: { signal-belief-nexus = check "signal-belief-nexus" [ "default" "datom" ]; };
+      memberChecks = { check, ... }: { signal-pattern-nexus = check "signal-pattern-nexus" [ "default" "datom" ]; };
 
       extraChecks =
         { pkgs, toolchain, check, doc, ... }:
@@ -31,8 +31,8 @@
         in
         {
           # The tests under the default feature set alone.
-          test-default = check "signal-belief-nexus" [ "default" ];
-          generated = pkgs.runCommand "signal-belief-nexus-generated" { generator = ethos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default; declaration = ./signal.ethos; committed = ./src/lib.rs; } ''
+          test-default = check "signal-pattern-nexus" [ "default" ];
+          generated = pkgs.runCommand "signal-pattern-nexus-generated" { generator = ethos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default; declaration = ./signal.ethos; committed = ./src/lib.rs; } ''
             temporary="$(${pkgs.coreutils}/bin/mktemp -d)"
             "$generator/bin/ethos-zero" "Generate.{ «$declaration» «$temporary» }"
             generated="$(${pkgs.findutils}/bin/find "$temporary" -maxdepth 1 -name '*.rs' ! -name 'committed-generated.rs' -print -quit)"
@@ -40,11 +40,11 @@
             ${pkgs.diffutils}/bin/cmp "$generated" "$temporary/committed-generated.rs"
             touch "$out"
           '';
-          fmt = pkgs.runCommand "signal-belief-nexus-fmt" { nativeBuildInputs = [ toolchain ]; } ''
+          fmt = pkgs.runCommand "signal-pattern-nexus-fmt" { nativeBuildInputs = [ toolchain ]; } ''
             rustfmt --check --edition ${manifest.package.edition} ${rust}/src/lib.rs ${rust}/tests/*.rs
             touch $out
           '';
-          doc = doc "signal-belief-nexus" [ "default" "datom" ] [ "-D" "warnings" ];
+          doc = doc "signal-pattern-nexus" [ "default" "datom" ] [ "-D" "warnings" ];
         };
     };
 }

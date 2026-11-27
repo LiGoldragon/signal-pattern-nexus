@@ -365,7 +365,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "signal-belief-nexus"
+name = "signal-pattern-nexus"
 version = "1.0.0"
 dependencies = [
  "datom-codec",
