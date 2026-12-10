@@ -5,7 +5,7 @@ use datom_codec::{Actualizing, Budget, Composing, Datomizable, Potential};
 use protos::{Protosizable, ReaderBudget, Textualizable};
 use signal_belief_nexus::{
     FurnishRequest, GenerationId, Harness, Input, Kind, ModuleName, Output, Owner,
-    PublicationRevision, Refusal, Subject, Workspace, WorkspacePath, Workspaces,
+    PublicationRevision, Refusal, Subject, Version, Workspace, WorkspacePath, Workspaces,
 };
 
 fn text<T: Datomizable>(value: &T) -> String {
@@ -28,6 +28,7 @@ fn module(subject: &str) -> ModuleName {
     ModuleName {
         kind: Kind::Vision,
         subject: Subject(subject.into()),
+        version: Version(0),
     }
 }
 
@@ -73,4 +74,16 @@ fn a_subscription_frame_is_written_as_the_frame_it_carries() {
         "an opened frame is written under its own name: {written}"
     );
     assert_eq!(read::<Output>(&written), opened);
+}
+
+#[test]
+fn a_module_name_is_written_with_its_version() {
+    let name = ModuleName {
+        kind: Kind::Vision,
+        subject: Subject("belief-nexus".into()),
+        version: Version(1),
+    };
+    let written = text(&name);
+    assert_eq!(written, "{ Vision belief-nexus 1 }");
+    assert_eq!(read::<ModuleName>(&written), name);
 }

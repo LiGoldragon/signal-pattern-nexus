@@ -1,5 +1,19 @@
 # Upgrades
 
+## 0.6.0 — a module name holds its version; the store is the Matrix; a source's change is pushed
+
+A module name is `ModuleName.{ Kind Subject Version }`, `Version.Integer`, the
+file's own name in the belief repositories' `kind/subject/version.md` layout,
+as vision:belief-nexus:0 names it. `Memory*` is `Matrix*` throughout:
+`MatrixOperation`, `MatrixEvidence`, `MatrixFailure`, `MatrixAfterPublication`,
+and the `Matrix` variants of `RefusalKind` and `Refusal`. A subscription's
+change gains `Changed.SourceChange`, `SourceChange.{ Repository ChangedModules
+RefurnishedWorkspaces }`: a registered source's main moved, the modules it
+changed, and the owner's workspaces furnished again; the stream's state is
+left as it is, since each workspace furnished again arrives as its own
+`Furnished`. The archive and the Datom text of every type holding a module
+name change; a consumer repins with the meta contract.
+
 ## 0.5.0 — 1.0.0 renumbered to the 0.x line
 
 A breaking change on a 0.x crate takes the next minor, so the contract published as 1.0.0

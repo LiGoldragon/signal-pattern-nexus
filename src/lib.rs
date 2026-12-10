@@ -22,11 +22,16 @@ pub enum Kind {
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct Subject(pub alloc::string::String);
 #[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct Version(pub i64);
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
 pub struct ModuleName {
     pub kind: Kind,
     pub subject: Subject,
+    pub version: Version,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -168,7 +173,7 @@ pub enum FileOperation {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub enum MemoryOperation {
+pub enum MatrixOperation {
     Loading,
     Recording,
     BeginningPublication,
@@ -265,7 +270,7 @@ pub struct FileFailure {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub enum MemoryEvidence {
+pub enum MatrixEvidence {
     Unavailable,
     Corrupt,
     Conflict,
@@ -273,9 +278,9 @@ pub enum MemoryEvidence {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct MemoryFailure {
-    pub memory_operation: MemoryOperation,
-    pub memory_evidence: MemoryEvidence,
+pub struct MatrixFailure {
+    pub matrix_operation: MatrixOperation,
+    pub matrix_evidence: MatrixEvidence,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -283,7 +288,7 @@ pub struct MemoryFailure {
 pub enum RefusalKind {
     Source,
     File,
-    Memory,
+    Matrix,
     NotAuthorized,
     SubscriberCapacityReached,
     NotReady,
@@ -307,11 +312,27 @@ pub struct CleanupFailure {
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
-pub struct MemoryAfterPublication {
+pub struct MatrixAfterPublication {
     pub workspace: Workspace,
     pub generation_id: GenerationId,
     pub publication_revision: PublicationRevision,
-    pub memory_failure: MemoryFailure,
+    pub matrix_failure: MatrixFailure,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct ChangedModules(pub alloc::vec::Vec<ModuleName>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct RefurnishedWorkspaces(pub alloc::vec::Vec<Workspace>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+pub struct SourceChange {
+    pub repository: Repository,
+    pub changed_modules: ChangedModules,
+    pub refurnished_workspaces: RefurnishedWorkspaces,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -324,7 +345,8 @@ pub enum Furnishing {
     Furnished(FurnishedWorkspace),
     RefurnishFailed(RefurnishFailure),
     CleanupFailed(CleanupFailure),
-    MemoryAfterPublication(MemoryAfterPublication),
+    MatrixAfterPublication(MatrixAfterPublication),
+    Changed(SourceChange),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -332,7 +354,7 @@ pub enum Furnishing {
 pub enum Refusal {
     Source(SourceFailure),
     File(FileFailure),
-    Memory(MemoryFailure),
+    Matrix(MatrixFailure),
     NotAuthorized(translator::Caller),
     SubscriberCapacityReached(i64),
     NotReady,
@@ -354,7 +376,7 @@ pub enum Output {
     Resolved(Resolution),
     Furnished(FurnishedWorkspace),
     Subscribed(signal::Frame<Workspaces, Furnishing>),
-    MemoryAfterPublication(MemoryAfterPublication),
+    MatrixAfterPublication(MatrixAfterPublication),
     Refused(Refusal),
 }
 #[rustfmt::skip]
@@ -427,8 +449,9 @@ impl signal::Contracted for Input {
 
 /// A subscription's state follows each furnishing: a workspace furnished anew
 /// replaces the one held for it, or is taken in when none is held; a refused
-/// refurnish, a failed cleanup and a memory failure after publication leave
-/// the furnished workspaces as they are.
+/// refurnish, a failed cleanup, a Matrix failure after publication and a
+/// source's change leave the furnished workspaces as they are: the workspaces
+/// a change furnished again each arrive as their own furnishing.
 impl signal::Following for Workspaces {
     type Change = Furnishing;
 
@@ -469,10 +492,12 @@ mod tests {
             found: Found(vec![ModuleName {
                 kind: Kind::Vision,
                 subject: Subject("nexus".into()),
+                version: Version(0),
             }]),
             missing: Missing(vec![ModuleName {
                 kind: Kind::Knowledge,
                 subject: Subject("missing".into()),
+                version: Version(0),
             }]),
         }
     }
@@ -485,6 +510,7 @@ mod tests {
             module_name_vector: vec![ModuleName {
                 kind: Kind::Vision,
                 subject: Subject("nexus".into()),
+                version: Version(0),
             }],
         });
         let archived = input.signalize().expect("archive public input");
@@ -514,6 +540,7 @@ mod tests {
                 workspace: Workspace(WorkspacePath("/tmp/work".into())),
                 refusal_kind: RefusalKind::Source,
             })),
+            Frame::Changed(Furnishing::Changed(change())),
             Frame::Lagged(Workspaces(Vec::new())),
         ] {
             let output = Output::Subscribed(frame);
@@ -525,6 +552,29 @@ mod tests {
                 output
             );
         }
+    }
+
+    fn change() -> SourceChange {
+        SourceChange {
+            repository: Repository(RepositoryPath("/git/psyche-belief".into())),
+            changed_modules: ChangedModules(vec![ModuleName {
+                kind: Kind::Vision,
+                subject: Subject("nexus".into()),
+                version: Version(1),
+            }]),
+            refurnished_workspaces: RefurnishedWorkspaces(vec![Workspace(WorkspacePath(
+                "/tmp/a".into(),
+            ))]),
+        }
+    }
+
+    #[test]
+    fn a_source_s_change_leaves_the_furnished_workspaces_as_they_are() {
+        let state = Workspaces(vec![furnished("/tmp/a", 1)]);
+        assert_eq!(
+            Workspaces::after(state.clone(), Furnishing::Changed(change())),
+            state
+        );
     }
 
     #[test]

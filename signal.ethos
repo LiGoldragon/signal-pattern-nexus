@@ -8,11 +8,12 @@ Signal
   Resolved.Resolution
   Furnished.FurnishedWorkspace
   Subscribed.Stream<Workspaces Furnishing>           ; the owner's furnished workspaces, then each furnishing
-  MemoryAfterPublication
+  MatrixAfterPublication
   Refused.Refusal ]
-[ Kind.[ Spirit Intent Vision Knowledge Role ]       ; types: a module name is its folder kind and subject
+[ Kind.[ Spirit Intent Vision Knowledge Role ]       ; types: a module name is its folder kind, subject and version
   Subject.String
-  ModuleName.{ Kind Subject }
+  Version.Integer                                    ; the file's own name: kind/subject/version.md
+  ModuleName.{ Kind Subject Version }
   RepositoryPath.String
   Repository.RepositoryPath
   WorkspacePath.String
@@ -37,7 +38,7 @@ Signal
   PeerList.⟦ PeerBinding ⟧
   SourceOperation.[ Registering Snapshotting Resolving Watching ]
   FileOperation.[ Reading Staging Linking Replacing Inspecting Cleaning ]
-  MemoryOperation.[ Loading Recording BeginningPublication CompletingPublication
+  MatrixOperation.[ Loading Recording BeginningPublication CompletingPublication
                     AfterPublication Recovering ]
   ExitStatus.Integer
   Diagnostic.{ ExecutablePath Option<ExitStatus> String }
@@ -54,20 +55,24 @@ Signal
                  Conflict.{ Option<PublicationRevision> Option<PublicationRevision> }
                  Translator.Diagnostic ]
   FileFailure.{ Workspace FileOperation FileEvidence }
-  MemoryEvidence.[ Unavailable Corrupt Conflict ]
-  MemoryFailure.{ MemoryOperation MemoryEvidence }
-  RefusalKind.[ Source File Memory NotAuthorized SubscriberCapacityReached NotReady ]
+  MatrixEvidence.[ Unavailable Corrupt Conflict ]
+  MatrixFailure.{ MatrixOperation MatrixEvidence }
+  RefusalKind.[ Source File Matrix NotAuthorized SubscriberCapacityReached NotReady ]
   RefurnishFailure.{ Workspace RefusalKind }
   CleanupFailure.{ Workspace GenerationId PublicationRevision FileFailure } ; successful publication after which target cleanup failed
-  MemoryAfterPublication.{ Workspace GenerationId PublicationRevision MemoryFailure }
+  MatrixAfterPublication.{ Workspace GenerationId PublicationRevision MatrixFailure }
+  ChangedModules.⟦ ModuleName ⟧                     ; the modules a source's move changed, added or removed
+  RefurnishedWorkspaces.⟦ Workspace ⟧               ; the owner's workspaces furnished again for it
+  SourceChange.{ Repository ChangedModules RefurnishedWorkspaces }
   Workspaces.⟦ FurnishedWorkspace ⟧              ; a subscription's state: the owner's furnished workspaces
   Furnishing.[ Furnished.FurnishedWorkspace          ; a subscription's change: one workspace furnished anew
                RefurnishFailed.RefurnishFailure
                CleanupFailed.CleanupFailure
-               MemoryAfterPublication ]
+               MatrixAfterPublication
+               Changed.SourceChange ]             ; a source's main moved: what changed, and what was furnished again
   Refusal.[ Source.SourceFailure
             File.FileFailure
-            Memory.MemoryFailure
+            Matrix.MatrixFailure
             NotAuthorized.Caller
             SubscriberCapacityReached.Integer
             NotReady ] ]
