@@ -51,14 +51,24 @@ pub struct ModuleName {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct RepositoryPath(pub alloc::string::String);
+pub struct Path(pub alloc::string::String);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum ModuleSource {
+    Repository(Path),
+    Directory(Path),
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct Repository(pub RepositoryPath);
+pub struct Repository(pub Path);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
@@ -316,7 +326,17 @@ pub struct InvalidModule {
 )]
 pub struct Ambiguous_Data {
     pub module_name: ModuleName,
-    pub repository_vector: alloc::vec::Vec<Repository>,
+    pub module_source_vector: alloc::vec::Vec<ModuleSource>,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct Unreadable_Data {
+    pub path: Path,
+    pub string: alloc::string::String,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -331,6 +351,7 @@ pub enum SourceEvidence {
     InvalidModule(InvalidModule),
     Ambiguous(Ambiguous_Data),
     Translator(Diagnostic),
+    Unreadable(Unreadable_Data),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -339,7 +360,7 @@ pub enum SourceEvidence {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub struct SourceFailure {
-    pub repository: Repository,
+    pub module_source: ModuleSource,
     pub source_operation: SourceOperation,
     pub source_evidence: SourceEvidence,
 }
@@ -477,7 +498,7 @@ pub struct RefurnishedWorkspaces(pub alloc::vec::Vec<Workspace>);
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub struct SourceChange {
-    pub repository: Repository,
+    pub module_source: ModuleSource,
     pub changed_modules: ChangedModules,
     pub refurnished_workspaces: RefurnishedWorkspaces,
 }
@@ -522,7 +543,7 @@ pub enum Refusal {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Input {
-    Register(Repository),
+    Register(ModuleSource),
     Resolve(alloc::vec::Vec<ModuleName>),
     Furnish(FurnishRequest),
     Subscribe,
@@ -534,7 +555,7 @@ pub enum Input {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Output {
-    Registered(RepositoryState),
+    Registered(ModuleSource),
     Resolved(Resolution),
     Furnished(FurnishedWorkspace),
     Subscribed(signal::Frame<Workspaces, Furnishing>),
@@ -553,8 +574,8 @@ pub enum Answer {
 pub trait Answering {
     fn register(
         &self,
-        repository: &Repository,
-    ) -> core::result::Result<RepositoryState, Output>;
+        module_source: &ModuleSource,
+    ) -> core::result::Result<ModuleSource, Output>;
     fn resolve(
         &self,
         module_name_vector: &alloc::vec::Vec<ModuleName>,
@@ -736,9 +757,35 @@ mod tests {
         }
     }
 
+    #[test]
+    fn register_and_its_answers_preserve_the_source_kind_at_the_same_path() {
+        let path = Path("/example/modules".into());
+        let repository = ModuleSource::Repository(path.clone());
+        let directory = ModuleSource::Directory(path);
+        assert_ne!(repository, directory);
+        for source in [repository, directory] {
+            let input = Input::Register(source.clone());
+            let signal = input.signalize().unwrap();
+            assert_eq!(
+                Signal::<Input>::from(signal.bytes().to_vec())
+                    .restore()
+                    .unwrap(),
+                input
+            );
+            let output = Output::Registered(source);
+            let signal = output.signalize().unwrap();
+            assert_eq!(
+                Signal::<Output>::from(signal.bytes().to_vec())
+                    .restore()
+                    .unwrap(),
+                output
+            );
+        }
+    }
+
     fn change() -> SourceChange {
         SourceChange {
-            repository: Repository(RepositoryPath("/git/psyche-belief".into())),
+            module_source: ModuleSource::Repository(Path("/git/psyche-belief".into())),
             changed_modules: ChangedModules(vec![ModuleName {
                 kind: Kind::Vision,
                 subject: Subject("nexus".into()),

@@ -107,3 +107,26 @@ fn an_unobserved_emission_is_answered_with_the_nexus_kind() {
         assert_eq!(read::<Output>(written), output);
     }
 }
+
+#[test]
+fn the_register_query_names_which_bytes_to_read_at_the_path() {
+    use signal_belief_nexus::{ModuleSource, Path};
+
+    let path = Path("/example/modules".into());
+    for (source, query) in [
+        (
+            ModuleSource::Repository(path.clone()),
+            "Register.Repository./example/modules",
+        ),
+        (
+            ModuleSource::Directory(path),
+            "Register.Directory./example/modules",
+        ),
+    ] {
+        assert_eq!(read::<Input>(query), Input::Register(source.clone()));
+        assert_eq!(
+            read::<Input>(&text(&Input::Register(source.clone()))),
+            Input::Register(source)
+        );
+    }
+}

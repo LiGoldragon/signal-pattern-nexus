@@ -1,5 +1,15 @@
 # Upgrades
 
+## 0.9.0 — a module source is a repository or a directory
+
+Register now names the source kind: use `Register.Repository./example/modules`
+for committed main, or `Register.Directory./example/modules` for the directory
+as it stands. Registered answers with that same tagged source, not a Git
+revision. Source refusals, ambiguous module evidence and Changed also identify
+the tagged source. Only repositories are watched; a directory emits no change.
+The repository revisions kept for completed publications retain their layout.
+The ordinary contract and its digest changed; upgrade consumers together.
+
 ## 0.8.0 — the contract on Signal 13 and Nexus 0.14
 
 `signal.ethos` is unchanged, so the ordinary schema and its digest are
