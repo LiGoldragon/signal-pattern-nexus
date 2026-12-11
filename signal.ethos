@@ -1,5 +1,6 @@
 Signal
-[ :translator:[ Caller PeerBinding UserId PeerId ] ]  ; imports: shared authenticated identity
+[ :translator:[ Caller PeerBinding UserId PeerId ]   ; imports: shared authenticated identity
+  :nexus:[ Unobserved ] ]                            ;   and an emission no outcome was observed for
 [ Register.Repository                                ; inputs: repository and workspace effects
   Resolve.⟦ ModuleName ⟧
   Furnish.FurnishRequest
@@ -9,7 +10,8 @@ Signal
   Furnished.FurnishedWorkspace
   Subscribed.Stream<Workspaces Furnishing>           ; the owner's furnished workspaces, then each furnishing
   MatrixAfterPublication
-  Refused.Refusal ]
+  Refused.Refusal
+  Unobserved ]                                       ; the input's own emission, its outcome not observed
 [ Kind.[ Spirit Intent Vision Knowledge Role ]       ; types: a module name is its folder kind, subject and version
   Subject.String
   Version.Integer                                    ; the file's own name: kind/subject/version.md

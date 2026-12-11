@@ -1,5 +1,14 @@
 # Upgrades
 
+## 0.7.0 — an emission no outcome was observed for is answered `Unobserved`
+
+The contract imports `Unobserved` from the `nexus` crate (nexus 0.12.0, 4a7eb8d) and
+appends it to the outputs: `Unobserved.[ Unsubmitted Rejected.Rejection Unanswered ]`,
+answered when an input's own emission was not taken whole, was refused by the
+translator before it was done, or ended before its outcome was read. The other
+outputs keep their place, so their archive and Datom text are unchanged. A consumer
+repins with the meta contract and with nexus 4a7eb8d, so the graph holds one `nexus`.
+
 ## 0.6.0 — a module name holds its version; the store is the Matrix; a source's change is pushed
 
 A module name is `ModuleName.{ Kind Subject Version }`, `Version.Integer`, the

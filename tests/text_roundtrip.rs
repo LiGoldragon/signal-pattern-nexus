@@ -87,3 +87,23 @@ fn a_module_name_is_written_with_its_version() {
     assert_eq!(written, "{ Vision belief-nexus 1 }");
     assert_eq!(read::<ModuleName>(&written), name);
 }
+
+#[test]
+fn an_unobserved_emission_is_answered_with_the_nexus_kind() {
+    for (unobserved, written) in [
+        (nexus::Unobserved::Unsubmitted, "Unobserved.Unsubmitted"),
+        (
+            nexus::Unobserved::Rejected(nexus::Rejection::Unadmitted),
+            "Unobserved.Rejected.Unadmitted",
+        ),
+        (
+            nexus::Unobserved::Rejected(nexus::Rejection::Undecodable),
+            "Unobserved.Rejected.Undecodable",
+        ),
+        (nexus::Unobserved::Unanswered, "Unobserved.Unanswered"),
+    ] {
+        let output = Output::Unobserved(unobserved);
+        assert_eq!(text(&output), written);
+        assert_eq!(read::<Output>(written), output);
+    }
+}

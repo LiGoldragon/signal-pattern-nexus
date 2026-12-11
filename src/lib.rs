@@ -378,6 +378,7 @@ pub enum Output {
     Subscribed(signal::Frame<Workspaces, Furnishing>),
     MatrixAfterPublication(MatrixAfterPublication),
     Refused(Refusal),
+    Unobserved(nexus::Unobserved),
 }
 #[rustfmt::skip]
 #[allow(clippy::large_enum_variant)]
@@ -545,6 +546,25 @@ mod tests {
         ] {
             let output = Output::Subscribed(frame);
             let archived = output.signalize().expect("archive subscription frame");
+            assert_eq!(
+                Signal::<Output>::from(archived.bytes().to_vec())
+                    .restore()
+                    .unwrap(),
+                output
+            );
+        }
+    }
+
+    #[test]
+    fn every_unobserved_emission_restores_through_validated_signal() {
+        for unobserved in [
+            nexus::Unobserved::Unsubmitted,
+            nexus::Unobserved::Rejected(nexus::Rejection::Unadmitted),
+            nexus::Unobserved::Rejected(nexus::Rejection::Undecodable),
+            nexus::Unobserved::Unanswered,
+        ] {
+            let output = Output::Unobserved(unobserved);
+            let archived = output.signalize().expect("archive unobserved emission");
             assert_eq!(
                 Signal::<Output>::from(archived.bytes().to_vec())
                     .restore()

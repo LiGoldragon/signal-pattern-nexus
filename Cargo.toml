@@ -1,6 +1,6 @@
 [package]
 name = "signal-belief-nexus"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
@@ -10,11 +10,12 @@ path = "src/lib.rs"
 
 [features]
 default = []
-datom = ["dep:datom-codec", "dep:protos", "signal/datom", "translator/datom"]
+datom = ["dep:datom-codec", "dep:protos", "signal/datom", "translator/datom", "nexus/datom"]
 
 [dependencies]
 datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "09a0526", optional = true }
 protos = { git = "https://github.com/LiGoldragon/protos", rev = "c93b598", optional = true }
+nexus = { git = "https://github.com/LiGoldragon/nexus", rev = "4a7eb8de534880629dc165a1a467f271009c79aa", default-features = false }
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "4f5cbb9", default-features = false }
 translator = { git = "https://github.com/LiGoldragon/translator", rev = "29601a3", default-features = false, features = ["unix"] }
