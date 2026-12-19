@@ -26,7 +26,18 @@ pub enum Kind {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Subject(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Subject {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
@@ -51,7 +62,18 @@ pub struct ModuleName {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Path(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Path {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -68,35 +90,90 @@ pub enum ModuleSource {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Repository(pub Path);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Repository {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct WorkspacePath(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for WorkspacePath {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Workspace(pub WorkspacePath);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Workspace {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct RelativePath(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for RelativePath {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct SourceRevision(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for SourceRevision {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
@@ -110,7 +187,18 @@ pub struct PublicationRevision(pub i64);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct GenerationId(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for GenerationId {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -192,14 +280,36 @@ pub enum Placement {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct SystemPromptPath(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for SystemPromptPath {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct SkillsPath(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for SkillsPath {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -230,7 +340,18 @@ pub struct FurnishedWorkspace {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct ExecutablePath(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for ExecutablePath {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -625,10 +746,478 @@ impl Answerable for Input {
         }
     }
 }
-const ETHOS: &str = include_str!("../signal.ethos");
-
-impl signal::Contracted for Input {
-    const CONTRACT_SOURCE: &'static str = ETHOS;
+#[rustfmt::skip]
+impl ::signal::Contracted for Kind {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-1185957083313803033i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Subject {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-5018009385616089725i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Version {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-3428985692477899196i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ModuleName {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-5820024233222388097i64),
+        &[
+            <Kind as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Subject as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Version as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Path {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-4222332888364356350i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ModuleSource {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(3041284331188124210i64),
+        &[
+            <Path as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Path as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Repository {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-676394870817029313i64),
+        &[<Path as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for WorkspacePath {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(2507876199894181081i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Workspace {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(8048072418176291479i64),
+        &[<WorkspacePath as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for RelativePath {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(8773433248604076146i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for SourceRevision {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-2261316941103507063i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for PublicationRevision {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-2619619331569743059i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for GenerationId {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(7254368264748715482i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Harness {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-3247827402871349045i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Owner {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(388612335611036179i64),
+        &[
+            <::translator::UserId as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::translator::PeerId as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for RepositoryState {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-3612713068856566813i64),
+        &[
+            <Repository as ::signal::Contracted>::CONTRACT_DIGEST,
+            <SourceRevision as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Found {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-1032573262247225336i64),
+        &[<ModuleName as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Missing {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-4117282729365178772i64),
+        &[<ModuleName as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Resolution {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-2853621552661987364i64),
+        &[
+            <Found as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Missing as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for FurnishRequest {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(4360255025131756309i64),
+        &[
+            <Workspace as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Harness as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ModuleName as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Placement {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(4880009995806773928i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for SystemPromptPath {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(7706244619459918825i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for SkillsPath {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-4742737430358987048i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for FurnishedPaths {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-6243140961143652341i64),
+        &[
+            <SystemPromptPath as ::signal::Contracted>::CONTRACT_DIGEST,
+            <SkillsPath as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for FurnishedWorkspace {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(6120300285802003530i64),
+        &[
+            <Workspace as ::signal::Contracted>::CONTRACT_DIGEST,
+            <GenerationId as ::signal::Contracted>::CONTRACT_DIGEST,
+            <PublicationRevision as ::signal::Contracted>::CONTRACT_DIGEST,
+            <FurnishedPaths as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Found as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Missing as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ExecutablePath {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-3336038453763230590i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for PeerList {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(1633423777834983216i64),
+        &[<::translator::PeerBinding as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for SourceOperation {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(1731432177895397195i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for FileOperation {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-109283969200572794i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for MatrixOperation {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(2661802815568497958i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ExitStatus {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(6484680114668916044i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Diagnostic {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-3913616559972677050i64),
+        &[
+            <ExecutablePath as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ExitStatus as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for InvalidPlacement {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(1694134660186198215i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for InvalidModule {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(5617460936566094887i64),
+        &[
+            <ModuleName as ::signal::Contracted>::CONTRACT_DIGEST,
+            <RelativePath as ::signal::Contracted>::CONTRACT_DIGEST,
+            <InvalidPlacement as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for SourceEvidence {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-2076099788240113149i64),
+        &[
+            <InvalidModule as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ModuleName as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ModuleSource as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Diagnostic as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Path as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for SourceFailure {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-2128052767280623460i64),
+        &[
+            <ModuleSource as ::signal::Contracted>::CONTRACT_DIGEST,
+            <SourceOperation as ::signal::Contracted>::CONTRACT_DIGEST,
+            <SourceEvidence as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for FileEvidence {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(8270693485784151129i64),
+        &[
+            <RelativePath as ::signal::Contracted>::CONTRACT_DIGEST,
+            <RelativePath as ::signal::Contracted>::CONTRACT_DIGEST,
+            <RelativePath as ::signal::Contracted>::CONTRACT_DIGEST,
+            <PublicationRevision as ::signal::Contracted>::CONTRACT_DIGEST,
+            <PublicationRevision as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Diagnostic as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for FileFailure {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-8426540466315146653i64),
+        &[
+            <Workspace as ::signal::Contracted>::CONTRACT_DIGEST,
+            <FileOperation as ::signal::Contracted>::CONTRACT_DIGEST,
+            <FileEvidence as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for MatrixEvidence {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(8326774754751937171i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for MatrixFailure {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-8037375800263961633i64),
+        &[
+            <MatrixOperation as ::signal::Contracted>::CONTRACT_DIGEST,
+            <MatrixEvidence as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for RefusalKind {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-920450943296700468i64),
+        &[],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for RefurnishFailure {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-371567382150736051i64),
+        &[
+            <Workspace as ::signal::Contracted>::CONTRACT_DIGEST,
+            <RefusalKind as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for CleanupFailure {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(8273914639633128165i64),
+        &[
+            <Workspace as ::signal::Contracted>::CONTRACT_DIGEST,
+            <GenerationId as ::signal::Contracted>::CONTRACT_DIGEST,
+            <PublicationRevision as ::signal::Contracted>::CONTRACT_DIGEST,
+            <FileFailure as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for MatrixAfterPublication {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(3237911763038441069i64),
+        &[
+            <Workspace as ::signal::Contracted>::CONTRACT_DIGEST,
+            <GenerationId as ::signal::Contracted>::CONTRACT_DIGEST,
+            <PublicationRevision as ::signal::Contracted>::CONTRACT_DIGEST,
+            <MatrixFailure as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for ChangedModules {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(6328514123825122535i64),
+        &[<ModuleName as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for RefurnishedWorkspaces {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(3892983749494927911i64),
+        &[<Workspace as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for SourceChange {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-6720664385160755058i64),
+        &[
+            <ModuleSource as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ChangedModules as ::signal::Contracted>::CONTRACT_DIGEST,
+            <RefurnishedWorkspaces as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Workspaces {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(7141614567698307724i64),
+        &[<FurnishedWorkspace as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Furnishing {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-8538567174480134618i64),
+        &[
+            <FurnishedWorkspace as ::signal::Contracted>::CONTRACT_DIGEST,
+            <RefurnishFailure as ::signal::Contracted>::CONTRACT_DIGEST,
+            <CleanupFailure as ::signal::Contracted>::CONTRACT_DIGEST,
+            <MatrixAfterPublication as ::signal::Contracted>::CONTRACT_DIGEST,
+            <SourceChange as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Refusal {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(4249777292551461385i64),
+        &[
+            <SourceFailure as ::signal::Contracted>::CONTRACT_DIGEST,
+            <FileFailure as ::signal::Contracted>::CONTRACT_DIGEST,
+            <MatrixFailure as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::translator::Caller as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Input {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-7654021307027590305i64),
+        &[
+            <ModuleSource as ::signal::Contracted>::CONTRACT_DIGEST,
+            <ModuleName as ::signal::Contracted>::CONTRACT_DIGEST,
+            <FurnishRequest as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Greeting for Input {
+    const GREETING: ::signal::ContractDigest = ::signal::Handshake::composed(
+        <Input as ::signal::Contracted>::CONTRACT_DIGEST,
+        &[<Output as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Output {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-7980123972895944780i64),
+        &[
+            <ModuleSource as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Resolution as ::signal::Contracted>::CONTRACT_DIGEST,
+            <FurnishedWorkspace as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Workspaces as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Furnishing as ::signal::Contracted>::CONTRACT_DIGEST,
+            <MatrixAfterPublication as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Refusal as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::nexus::Unobserved as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
 }
 
 /// A subscription's state follows each furnishing: a workspace furnished anew

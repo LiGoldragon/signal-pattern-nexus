@@ -1,5 +1,36 @@
 # Upgrades
 
+## 0.10.0 — the contract on Signal 18, Nexus 0.18 and Ethos Zero 52.0.1
+
+`signal.ethos` is unchanged. The contract takes signal 18.0.0 (1ba7c85), nexus
+0.18.0 (b066d9d), translator 0.14.0 (6c878ba), Datom Codec 0.41.0 (f95ddde)
+and Protos 0.37.0 (e1d7e96, unchanged), and its generated Rust is regenerated
+by Ethos Zero 52.0.1 (ffd49c2), which is also the flake's `generated` check.
+It names no translator-client, translator-contract or translator-serving.
+
+- **Breaking, in Rust:** the hand-written `impl signal::Contracted for Input`
+  and its `ETHOS` constant are removed. `CONTRACT_SOURCE` no longer exists in
+  Signal, and every generated type, `Input` and `Output` too, now bears its
+  own `::signal::Contracted` with `CONTRACT_DIGEST`; `Input` bears
+  `::signal::Greeting` with `GREETING`, composed from `Input`'s digest and
+  `Output`'s.
+- A consumer that greeted through `Contracted` (`greeting()`, `receipt(..)`,
+  `contract_digest()`) bounds and calls through `Greeting`: `<Input as
+  Greeting>::GREETING`.
+- Under `datom`, the string newtypes (`Subject`, `Path`, `Repository`,
+  `WorkspacePath`, `Workspace`, `RelativePath` and the others the generator
+  names) implement `datom_codec::Keying` and derive `PartialEq`, `Eq`,
+  `PartialOrd` and `Ord` on their archived forms.
+- The greeting changes: Input's greeting was -4528138024835284899 at 0.9.0
+  (Signal 13) and is -8284799560166780599 at 0.10.0, pinned in
+  `tests/greeting.rs`. The wire and the Datom text of the types are those of
+  0.9.0; only a peer that checks the greeting refuses the other release, so
+  upgrade consumers together.
+
+To upgrade: repin signal-belief-nexus 0.10.0 with signal 18.0.0, nexus 0.18.0
+and translator 0.14.0 at 6c878ba, so that the graph holds one of each, and
+with meta-signal-belief-nexus at its matching release.
+
 ## 0.9.0 — a module source is a repository or a directory
 
 Register now names the source kind: use `Register.Repository./example/modules`
