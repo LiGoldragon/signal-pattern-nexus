@@ -1,5 +1,11 @@
 # Upgrades
 
+## 0.11.0
+
+Use Ethos Zero 54 and the shared Signal 20 / Datom Codec 0.43 stack. Both
+ends must use this contract: the named variants and the generated greeting
+change together. A string that can stand bare is refused in guillemets.
+
 ## 0.9.0 — a module source is a repository or a directory
 
 Register now names the source kind: use `Register.Repository./example/modules`

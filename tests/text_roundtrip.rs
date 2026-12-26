@@ -61,7 +61,7 @@ fn translator_identity_in_the_contract_round_trips_through_text() {
     };
     let refusal = Output::Refused(Refusal::NotAuthorized(caller));
     assert_eq!(read::<Output>(&text(&refusal)), refusal);
-    let owner = Owner::Peer(translator::PeerId("flow".into()));
+    let owner = Owner::PeerId(translator::PeerId("flow".into()));
     assert_eq!(read::<Owner>(&text(&owner)), owner);
 }
 
@@ -93,12 +93,12 @@ fn an_unobserved_emission_is_answered_with_the_nexus_kind() {
     for (unobserved, written) in [
         (nexus::Unobserved::Unsubmitted, "Unobserved.Unsubmitted"),
         (
-            nexus::Unobserved::Rejected(nexus::Rejection::Unadmitted),
-            "Unobserved.Rejected.Unadmitted",
+            nexus::Unobserved::Rejection(nexus::Rejection::Unadmitted),
+            "Unobserved.Rejection.Unadmitted",
         ),
         (
-            nexus::Unobserved::Rejected(nexus::Rejection::Undecodable),
-            "Unobserved.Rejected.Undecodable",
+            nexus::Unobserved::Rejection(nexus::Rejection::Undecodable),
+            "Unobserved.Rejection.Undecodable",
         ),
         (nexus::Unobserved::Unanswered, "Unobserved.Unanswered"),
     ] {
@@ -110,12 +110,12 @@ fn an_unobserved_emission_is_answered_with_the_nexus_kind() {
 
 #[test]
 fn the_register_query_names_which_bytes_to_read_at_the_path() {
-    use signal_belief_nexus::{ModuleSource, Path};
+    use signal_belief_nexus::{ModuleSource, Path, Repository};
 
     let path = Path("/example/modules".into());
     for (source, query) in [
         (
-            ModuleSource::Repository(path.clone()),
+            ModuleSource::Repository(Repository(path.clone())),
             "Register.Repository./example/modules",
         ),
         (

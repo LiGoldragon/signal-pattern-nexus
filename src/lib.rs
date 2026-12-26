@@ -26,7 +26,18 @@ pub enum Kind {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Subject(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Subject {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
@@ -51,7 +62,18 @@ pub struct ModuleName {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Path(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Path {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -59,7 +81,7 @@ pub struct Path(pub alloc::string::String);
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum ModuleSource {
-    Repository(Path),
+    Repository(Repository),
     Directory(Path),
 }
 #[rustfmt::skip]
@@ -68,35 +90,90 @@ pub enum ModuleSource {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Repository(pub Path);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Repository {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct WorkspacePath(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for WorkspacePath {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct Workspace(pub WorkspacePath);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for Workspace {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct RelativePath(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for RelativePath {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct SourceRevision(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for SourceRevision {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
@@ -110,7 +187,18 @@ pub struct PublicationRevision(pub i64);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct GenerationId(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for GenerationId {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -128,8 +216,8 @@ pub enum Harness {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Owner {
-    Login(translator::UserId),
-    Peer(translator::PeerId),
+    UserId(translator::UserId),
+    PeerId(translator::PeerId),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -192,14 +280,36 @@ pub enum Placement {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct SystemPromptPath(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for SystemPromptPath {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct SkillsPath(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for SkillsPath {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -230,7 +340,18 @@ pub struct FurnishedWorkspace {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+#[rkyv(derive(PartialEq, Eq, PartialOrd, Ord))]
 pub struct ExecutablePath(pub alloc::string::String);
+#[cfg(feature = "datom")]
+#[rustfmt::skip]
+impl datom_codec::Keying for ExecutablePath {
+    fn as_word(&self) -> &str {
+        datom_codec::Keying::as_word(&self.0)
+    }
+    fn from_word(word: &str) -> Self {
+        Self(datom_codec::Keying::from_word(word))
+    }
+}
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
@@ -516,11 +637,11 @@ pub struct Workspaces(pub alloc::vec::Vec<FurnishedWorkspace>);
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Furnishing {
-    Furnished(FurnishedWorkspace),
-    RefurnishFailed(RefurnishFailure),
-    CleanupFailed(CleanupFailure),
+    FurnishedWorkspace(FurnishedWorkspace),
+    RefurnishFailure(RefurnishFailure),
+    CleanupFailure(CleanupFailure),
     MatrixAfterPublication(MatrixAfterPublication),
-    Changed(SourceChange),
+    SourceChange(SourceChange),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -529,9 +650,9 @@ pub enum Furnishing {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Refusal {
-    Source(SourceFailure),
-    File(FileFailure),
-    Matrix(MatrixFailure),
+    SourceFailure(SourceFailure),
+    FileFailure(FileFailure),
+    MatrixFailure(MatrixFailure),
     NotAuthorized(translator::Caller),
     SubscriberCapacityReached(i64),
     NotReady,
@@ -625,12 +746,19 @@ impl Answerable for Input {
         }
     }
 }
-const ETHOS: &str = include_str!("../signal.ethos");
-
-impl signal::Contracted for Input {
-    const CONTRACT_SOURCE: &'static str = ETHOS;
+#[rustfmt::skip]
+pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+    ::signal::ContractDigest(1462048502016663194i64),
+    &[::translator::DIGEST, ::nexus::DIGEST],
+);
+#[rustfmt::skip]
+impl ::signal::Contracted for Input {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = DIGEST;
 }
-
+#[rustfmt::skip]
+impl ::signal::Greeting for Input {
+    const GREETING: ::signal::ContractDigest = DIGEST;
+}
 /// A subscription's state follows each furnishing: a workspace furnished anew
 /// replaces the one held for it, or is taken in when none is held; a refused
 /// refurnish, a failed cleanup, a Matrix failure after publication and a
@@ -641,7 +769,7 @@ impl signal::Following for Workspaces {
 
     fn after(workspaces: Self, furnishing: Furnishing) -> Self {
         let Workspaces(mut furnished) = workspaces;
-        if let Furnishing::Furnished(workspace) = furnishing {
+        if let Furnishing::FurnishedWorkspace(workspace) = furnishing {
             match furnished
                 .iter()
                 .position(|held| held.workspace == workspace.workspace)
@@ -719,12 +847,12 @@ mod tests {
     fn every_subscription_frame_restores_through_validated_signal() {
         for frame in [
             Frame::Opened(Workspaces(vec![furnished("/tmp/work", 7)])),
-            Frame::Changed(Furnishing::Furnished(furnished("/tmp/work", 8))),
-            Frame::Changed(Furnishing::RefurnishFailed(RefurnishFailure {
+            Frame::Changed(Furnishing::FurnishedWorkspace(furnished("/tmp/work", 8))),
+            Frame::Changed(Furnishing::RefurnishFailure(RefurnishFailure {
                 workspace: Workspace(WorkspacePath("/tmp/work".into())),
                 refusal_kind: RefusalKind::Source,
             })),
-            Frame::Changed(Furnishing::Changed(change())),
+            Frame::Changed(Furnishing::SourceChange(change())),
             Frame::Lagged(Workspaces(Vec::new())),
         ] {
             let output = Output::Subscribed(frame);
@@ -742,8 +870,8 @@ mod tests {
     fn every_unobserved_emission_restores_through_validated_signal() {
         for unobserved in [
             nexus::Unobserved::Unsubmitted,
-            nexus::Unobserved::Rejected(nexus::Rejection::Unadmitted),
-            nexus::Unobserved::Rejected(nexus::Rejection::Undecodable),
+            nexus::Unobserved::Rejection(nexus::Rejection::Unadmitted),
+            nexus::Unobserved::Rejection(nexus::Rejection::Undecodable),
             nexus::Unobserved::Unanswered,
         ] {
             let output = Output::Unobserved(unobserved);
@@ -760,7 +888,7 @@ mod tests {
     #[test]
     fn register_and_its_answers_preserve_the_source_kind_at_the_same_path() {
         let path = Path("/example/modules".into());
-        let repository = ModuleSource::Repository(path.clone());
+        let repository = ModuleSource::Repository(Repository(path.clone()));
         let directory = ModuleSource::Directory(path);
         assert_ne!(repository, directory);
         for source in [repository, directory] {
@@ -785,7 +913,7 @@ mod tests {
 
     fn change() -> SourceChange {
         SourceChange {
-            module_source: ModuleSource::Repository(Path("/git/psyche-belief".into())),
+            module_source: ModuleSource::Repository(Repository(Path("/git/psyche-belief".into()))),
             changed_modules: ChangedModules(vec![ModuleName {
                 kind: Kind::Vision,
                 subject: Subject("nexus".into()),
@@ -801,7 +929,7 @@ mod tests {
     fn a_source_s_change_leaves_the_furnished_workspaces_as_they_are() {
         let state = Workspaces(vec![furnished("/tmp/a", 1)]);
         assert_eq!(
-            Workspaces::after(state.clone(), Furnishing::Changed(change())),
+            Workspaces::after(state.clone(), Furnishing::SourceChange(change())),
             state
         );
     }
@@ -809,7 +937,7 @@ mod tests {
     #[test]
     fn a_workspace_furnished_anew_replaces_the_one_held() {
         let state = Workspaces(vec![furnished("/tmp/a", 1), furnished("/tmp/b", 1)]);
-        let state = Workspaces::after(state, Furnishing::Furnished(furnished("/tmp/b", 2)));
+        let state = Workspaces::after(state, Furnishing::FurnishedWorkspace(furnished("/tmp/b", 2)));
         assert_eq!(
             state,
             Workspaces(vec![furnished("/tmp/a", 1), furnished("/tmp/b", 2)])
@@ -819,7 +947,7 @@ mod tests {
     #[test]
     fn a_workspace_not_yet_held_is_taken_in_in_path_order() {
         let state = Workspaces(vec![furnished("/tmp/c", 1)]);
-        let state = Workspaces::after(state, Furnishing::Furnished(furnished("/tmp/a", 1)));
+        let state = Workspaces::after(state, Furnishing::FurnishedWorkspace(furnished("/tmp/a", 1)));
         assert_eq!(
             state,
             Workspaces(vec![furnished("/tmp/a", 1), furnished("/tmp/c", 1)])
@@ -831,7 +959,7 @@ mod tests {
         let state = Workspaces(vec![furnished("/tmp/a", 1)]);
         let after = Workspaces::after(
             state.clone(),
-            Furnishing::RefurnishFailed(RefurnishFailure {
+            Furnishing::RefurnishFailure(RefurnishFailure {
                 workspace: Workspace(WorkspacePath("/tmp/a".into())),
                 refusal_kind: RefusalKind::File,
             }),
