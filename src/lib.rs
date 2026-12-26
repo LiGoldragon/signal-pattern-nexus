@@ -937,7 +937,10 @@ mod tests {
     #[test]
     fn a_workspace_furnished_anew_replaces_the_one_held() {
         let state = Workspaces(vec![furnished("/tmp/a", 1), furnished("/tmp/b", 1)]);
-        let state = Workspaces::after(state, Furnishing::FurnishedWorkspace(furnished("/tmp/b", 2)));
+        let state = Workspaces::after(
+            state,
+            Furnishing::FurnishedWorkspace(furnished("/tmp/b", 2)),
+        );
         assert_eq!(
             state,
             Workspaces(vec![furnished("/tmp/a", 1), furnished("/tmp/b", 2)])
@@ -947,7 +950,10 @@ mod tests {
     #[test]
     fn a_workspace_not_yet_held_is_taken_in_in_path_order() {
         let state = Workspaces(vec![furnished("/tmp/c", 1)]);
-        let state = Workspaces::after(state, Furnishing::FurnishedWorkspace(furnished("/tmp/a", 1)));
+        let state = Workspaces::after(
+            state,
+            Furnishing::FurnishedWorkspace(furnished("/tmp/a", 1)),
+        );
         assert_eq!(
             state,
             Workspaces(vec![furnished("/tmp/a", 1), furnished("/tmp/c", 1)])
